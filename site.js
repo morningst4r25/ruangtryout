@@ -68,6 +68,8 @@
       if (!key || !key.startsWith('ruangtryout_exam_')) continue;
       const data = readJSON(key, null);
       if (!data || !data.timeRemaining || data.timeRemaining <= 0 || !data.datasetVersion) continue;
+      const meaningful = Object.keys(data.userAnswers || {}).length > 0 || Number(data.currentIndex) > 0 || (data.markedQuestions || []).length > 0 || Number(data.timeRemaining) < Number(data.durationSeconds || data.timeRemaining) - 5;
+      if (!meaningful) continue;
       candidates.push({...data, storageKey:key});
     }
     return candidates.sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))[0] || null;

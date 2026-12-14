@@ -1,0 +1,174 @@
+{
+  "redirects": [
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/cara-evaluasi-hasil-tryout",
+      "destination": "/cara-evaluasi-hasil-tryout.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/editorial",
+      "destination": "/editorial.html",
+      "permanent": true
+    },
+    {
+      "source": "/harga",
+      "destination": "/harga.html",
+      "permanent": true
+    },
+    {
+      "source": "/leaderboard",
+      "destination": "/leaderboard.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi",
+      "destination": "/materi.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-tiu-analogi",
+      "destination": "/materi-tiu-analogi.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-tiu-deret-angka",
+      "destination": "/materi-tiu-deret-angka.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-tiu-logika",
+      "destination": "/materi-tiu-logika.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-tiu-numerik",
+      "destination": "/materi-tiu-numerik.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-tkp-jejaring-sosial-budaya",
+      "destination": "/materi-tkp-jejaring-sosial-budaya.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-tkp-pelayanan",
+      "destination": "/materi-tkp-pelayanan.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-tkp-profesionalisme-integritas",
+      "destination": "/materi-tkp-profesionalisme-integritas.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-tkp-teknologi-adaptasi",
+      "destination": "/materi-tkp-teknologi-adaptasi.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-twk-nasionalisme-bela-negara",
+      "destination": "/materi-twk-nasionalisme-bela-negara.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-twk-nkri-bhinneka",
+      "destination": "/materi-twk-nkri-bhinneka.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-twk-pancasila",
+      "destination": "/materi-twk-pancasila.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-twk-uud1945",
+      "destination": "/materi-twk-uud1945.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-utbk-kuantitatif",
+      "destination": "/materi-utbk-kuantitatif.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-utbk-literasi-indonesia",
+      "destination": "/materi-utbk-literasi-indonesia.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-utbk-literasi-inggris",
+      "destination": "/materi-utbk-literasi-inggris.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-utbk-pbm",
+      "destination": "/materi-utbk-pbm.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-utbk-penalaran",
+      "destination": "/materi-utbk-penalaran.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-utbk-penalaran-matematika",
+      "destination": "/materi-utbk-penalaran-matematika.html",
+      "permanent": true
+    },
+    {
+      "source": "/materi-utbk-ppu",
+      "destination": "/materi-utbk-ppu.html",
+      "permanent": true
+    },
+    {
+      "source": "/panduan-belajar-cpns",
+      "destination": "/panduan-belajar-cpns.html",
+      "permanent": true
+    },
+    {
+      "source": "/panduan-belajar-utbk-2026",
+      "destination": "/panduan-belajar-utbk-2026.html",
+      "permanent": true
+    },
+    {
+      "source": "/pesanan",
+      "destination": "/pesanan.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/progress",
+      "destination": "/progress.html",
+      "permanent": true
+    },
+    {
+      "source": "/referensi",
+      "destination": "/referensi.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html",
+      "permanent": true
+    }
+  ]
+}
