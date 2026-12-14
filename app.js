@@ -73,17 +73,34 @@ function validMode(cat, mode) {
   return allowed.includes(mode) ? mode : 'full';
 }
 
+// Bank soal boleh lebih besar dari satu paket simulasi: soal tambahan
+// ditandai field `section`, soal lama mengikuti rentang indeks historis.
+function sectionOfIndex(index) {
+  const q = baseQuestions[index];
+  if (q?.section) return q.section;
+  if (selectedCategory === 'cpns') return index < 45 ? 'TWK' : index < 90 ? 'TIU' : 'TKP';
+  return index < 45 ? 'Penalaran & Kuantitatif' : 'Literasi';
+}
+function indicesOfSection(name) {
+  return baseQuestions.map((_, i) => i).filter(i => sectionOfIndex(i) === name);
+}
+function shuffledCopy(indices, seed) {
+  return shuffledIndices(indices.length, seed).map(i => indices[i]);
+}
+
 function selectSourceIndices(mode, total, seed) {
+  if (mode === 'mini' || mode === 'daily') return shuffledIndices(total, seed).slice(0, Math.min(10, total));
   if (selectedCategory === 'cpns') {
-    if (mode === 'twk') return Array.from({length:Math.min(30,total)},(_,i)=>i);
-    if (mode === 'tiu') return Array.from({length:Math.max(0,Math.min(65,total)-30)},(_,i)=>i+30);
-    if (mode === 'tkp') return Array.from({length:Math.max(0,total-65)},(_,i)=>i+65);
-  } else {
-    if (mode === 'penalaran') return Array.from({length:Math.min(40,total)},(_,i)=>i);
-    if (mode === 'literasi') return Array.from({length:Math.max(0,total-40)},(_,i)=>i+40);
+    const byMode = { twk: 'TWK', tiu: 'TIU', tkp: 'TKP' };
+    if (byMode[mode]) return shuffledCopy(indicesOfSection(byMode[mode]), `${seed}|${mode}`);
+    // Simulasi lengkap: 45 soal per subtes, diundi dari bank yang lebih besar
+    // supaya paket berikutnya tidak selalu berisi soal yang sama.
+    return ['TWK', 'TIU', 'TKP'].flatMap(name =>
+      shuffledCopy(indicesOfSection(name), `${seed}|full|${name}`).slice(0, 45));
   }
-  if (mode === 'mini' || mode === 'daily') return shuffledIndices(total, seed).slice(0,Math.min(10,total));
-  return Array.from({length:total},(_,i)=>i);
+  if (mode === 'penalaran') return shuffledCopy(indicesOfSection('Penalaran & Kuantitatif'), `${seed}|penalaran`);
+  if (mode === 'literasi') return shuffledCopy(indicesOfSection('Literasi'), `${seed}|literasi`);
+  return Array.from({length: total}, (_, i) => i);
 }
 
 function prepareQuestions(mode, seed) {
@@ -111,9 +128,7 @@ function durationFor(mode, count) {
 
 function questionSection(q) {
   if (q.section) return q.section;
-  const i=q.sourceIndex;
-  if (selectedCategory==='cpns') return i<45?'TWK':i<90?'TIU':'TKP';
-  return i<45?'Penalaran & Kuantitatif':'Literasi';
+  return sectionOfIndex(q.sourceIndex);
 }
 
 function loadSavedProgress() { return readJSON(getStorageKey(), null); }

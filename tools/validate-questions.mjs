@@ -86,7 +86,7 @@ function main() {
     sections[category] = {};
     questions.forEach((raw, index) => {
       const label = `${category} #${index + 1}`;
-      const section = sectionFor(category, index);
+      const section = sectionFor(category, index, questions[index]);
       sections[category][section] = (sections[category][section] || 0) + 1;
 
       if (!raw || typeof raw !== 'object') {

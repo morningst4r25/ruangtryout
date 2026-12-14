@@ -1,11 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/index",
-      "destination": "/",
-      "permanent": true
-    },
-    {
       "source": "/about",
       "destination": "/about.html",
       "permanent": true
@@ -29,6 +24,16 @@
       "source": "/harga",
       "destination": "/harga.html",
       "permanent": true
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/info-cpns",
+      "destination": "/info-cpns.html",
+      "permanent": false
     },
     {
       "source": "/leaderboard",

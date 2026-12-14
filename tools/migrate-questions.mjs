@@ -82,7 +82,7 @@ function buildBank(localBank, freePerSection) {
 
     const sectionsSeen = {};
     const docs = source.map((raw, index) => {
-      const section = sectionFor(category, index);
+      const section = sectionFor(category, index, raw);
       const seen = sectionsSeen[section] = (sectionsSeen[section] || 0) + 1;
       const tier = freePerSection > 0 && seen > freePerSection ? 'plus' : 'free';
       if (!Array.isArray(raw.options) || raw.options.length < 2) {

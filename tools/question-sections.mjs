@@ -10,7 +10,8 @@ export const SECTION_RULES = {
 
 export const CATEGORIES = Object.keys(SECTION_RULES);
 
-export function sectionFor(category, index) {
+export function sectionFor(category, index, question) {
+  if (question?.section) return question.section;
   const rules = SECTION_RULES[category] || [];
   for (const rule of rules) if (index < rule.until) return rule.name;
   return rules.length ? rules[rules.length - 1].name : 'Umum';
