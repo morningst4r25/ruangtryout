@@ -169,3 +169,5 @@ img.rounded-full,[class*="w-14"].rounded-full,[class*="w-12"].rounded-full,
 .animate-ping,.animate-bounce,.animate-pulse{animation:none!important}
 /* hover kartu: border menguat, bukan melayang */
 .rt-card-hover:hover{transform:none;box-shadow:none;border-color:var(--accent)}
+
+.bg-slate-950 .text-slate-400,.bg-slate-900 .text-slate-400,footer .text-slate-400{color:#C9C4B4!important}

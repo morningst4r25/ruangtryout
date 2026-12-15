@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ruangtryout-963b8dd988';
+const CACHE_NAME = 'ruangtryout-f1b00acf94';
 const CORE = [
   '/', '/index.html', '/offline.html', '/tailwind.css', '/style.css', '/site.js', '/questions.js', '/app.js',
   '/manifest.json', '/logoRTO.webp', '/maskotRTO.webp', '/icon-192.png', '/icon-512.png', '/icon-maskable-192.png', '/icon-maskable-512.png',
