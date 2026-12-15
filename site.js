@@ -94,7 +94,7 @@
             <div class="mt-1 font-black text-slate-900">${cat === 'cpns' ? 'CPNS & PPPK' : 'UTBK / SNBT'} • ${escapeHtml(formatMode(mode))}</div>
             <div class="mt-1 text-xs text-slate-500">${answered}/${total} terjawab • sisa ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}</div></div>
           </div>
-          <div class="flex gap-2 shrink-0"><button type="button" data-discard-exam class="inline-flex justify-center items-center rounded-xl bg-white border border-amber-200 hover:bg-amber-100 text-amber-800 text-xs font-black px-4 py-3 transition">Buang</button><a href="exam.html?cat=${encodeURIComponent(cat)}&mode=${encodeURIComponent(mode)}" class="inline-flex justify-center items-center rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black px-4 py-3 transition">Lanjutkan Ujian →</a></div>
+          <div class="flex gap-2 shrink-0"><button type="button" data-discard-exam class="inline-flex justify-center items-center rounded-xl bg-white border border-amber-200 hover:bg-amber-100 text-amber-800 text-xs font-black px-4 py-3 transition">Buang</button><a href="exam.html?cat=${encodeURIComponent(cat)}&mode=${encodeURIComponent(mode)}" class="inline-flex justify-center items-center rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black px-4 py-3 transition">Lanjutkan Ujian</a></div>
         </div>
       </div>`;
     wrap.classList.remove('hidden');

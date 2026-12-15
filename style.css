@@ -118,3 +118,54 @@ header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 #question-sidebar>div:last-child{overflow-y:auto}
 
 .exam-nav:disabled{opacity:.45;cursor:not-allowed}
+
+/* ============================================================
+   ANTISLOP REDESIGN 16 Dec 2026 — lihat DESIGN.md
+   Ruang ujian di atas kertas: flat, border, serif, satu aksen.
+   Lapisan ini menetralkan pola template AI di seluruh situs.
+   ============================================================ */
+:root{
+  --paper:#FAF7F0; --ink:#1C1B17; --accent:#1D4ED8;
+}
+body{
+  background:var(--paper)!important;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif!important;
+}
+h1,h2,h3,.rt-serif{
+  font-family:Georgia,'Times New Roman',Times,serif!important;
+  letter-spacing:-.01em;
+}
+/* R-01 gradien & R-13 glow: mati */
+[class*="bg-gradient"]{background-image:none!important}
+.bg-clip-text{-webkit-text-fill-color:var(--accent)!important;color:var(--accent)!important}
+/* R-10 glass: mati, permukaan solid */
+[class*="backdrop-blur"]{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header{background:var(--paper)!important}
+/* R-12 bayangan: hierarchy dari border */
+[class*="shadow"]{box-shadow:none!important}
+/* R-11 radius: kecil & konsisten, pill hanya avatar/progress */
+.rounded-2xl,.rounded-3xl{border-radius:10px!important}
+.rounded-xl{border-radius:8px!important}
+.rounded-full{border-radius:6px!important}
+img.rounded-full,[class*="w-14"].rounded-full,[class*="w-12"].rounded-full,
+[class*="h-1"].rounded-full,[class*="h-2"].rounded-full{border-radius:999px!important}
+/* R-06 label uppercase mungil: sentence case, tracking normal */
+.uppercase{text-transform:none!important;letter-spacing:.01em!important}
+/* R-25 lantai keterbacaan */
+.text-\[8px\],.text-\[9px\],.text-\[10px\]{font-size:11px!important}
+.text-slate-400{color:#5B6472!important}
+.text-slate-500{color:#4B5563!important}
+/* permukaan: kertas & tinta menggantikan slate/biru pucat */
+.bg-white{background-color:#FFFDF8!important}
+.bg-slate-50,.bg-slate-100{background-color:#F3EFE4!important}
+.bg-blue-50{background-color:#EEF2FB!important}
+.bg-slate-950,.bg-slate-900{background-color:var(--ink)!important}
+.border-slate-200,.border-slate-100{border-color:#E3DCCB!important}
+.text-slate-950,.text-slate-900{color:var(--ink)!important}
+/* R-32 fokus keyboard terlihat di mana-mana */
+:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px!important}
+/* R-19 dekorasi bergerak: mati */
+.animate-ping,.animate-bounce,.animate-pulse{animation:none!important}
+/* hover kartu: border menguat, bukan melayang */
+.rt-card-hover:hover{transform:none;box-shadow:none;border-color:var(--accent)}
