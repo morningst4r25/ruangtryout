@@ -272,10 +272,39 @@
     header.appendChild(menu);
   }
 
+
+  function normalizeDesktopNav() {
+    const header = document.querySelector('header');
+    if (!header || /\/exam\.html$/.test(location.pathname)) return;
+    const path = location.pathname.split('/').pop() || 'index.html';
+    if (path === 'index.html' || path === '') return; // beranda punya nav sendiri
+    const items = [
+      ['materi.html','Materi'],['progress.html','Perkembangan'],
+      ['leaderboard.html','Papan Peringkat'],['harga.html','Harga'],['about.html','Tentang']
+    ];
+    const activeFor = p =>
+      p.startsWith('materi') || p.startsWith('panduan') || p === 'info-cpns.html' ? 'materi.html' :
+      p === 'progress.html' ? 'progress.html' :
+      p === 'leaderboard.html' ? 'leaderboard.html' :
+      p === 'harga.html' || p === 'pesanan.html' ? 'harga.html' :
+      p === 'about.html' ? 'about.html' : '';
+    const active = activeFor(path);
+    const html = items.map(([href,label]) =>
+      `<a href="${href}" class="hover:text-blue-600 transition-colors${href===active?' text-blue-600 font-bold':''}">${label}</a>`).join('');
+    let nav = header.querySelector('nav');
+    if (nav) { nav.innerHTML = html; return; }
+    nav = document.createElement('nav');
+    nav.className = 'hidden lg:flex items-center gap-6 text-xs font-bold text-slate-500';
+    nav.innerHTML = html;
+    const bar = header.querySelector('div');
+    if (bar && bar.children.length >= 2) bar.insertBefore(nav, bar.lastElementChild);
+  }
+
   // Ujian layar penuh sengaja tidak diberi navigasi tambahan.
   if (!/\/exam\.html$/.test(location.pathname)) {
     mountAccountLink();
     mountMobileNav();
+    normalizeDesktopNav();
     refreshPlusChip();
   }
 

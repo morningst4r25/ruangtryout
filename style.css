@@ -103,3 +103,18 @@ header[data-rt-dark] .rt-account-link:hover { border-color: #3b82f6; color: #fff
 .rt-nav-menu a{padding:.7rem .75rem;border-radius:.75rem;font-size:.875rem;font-weight:600;color:#475569}
 .rt-nav-menu a:hover{background:#eff6ff;color:#2563eb}
 @media(min-width:1024px){.rt-nav-button,.rt-nav-menu{display:none}}
+
+/* Kelas arbitrary yang tidak ikut terkompilasi di tailwind.css */
+.tracking-\[\.1em\]{letter-spacing:.1em}
+@media(min-width:1024px){
+  .lg\:grid-cols-\[240px_1fr\]{grid-template-columns:240px minmax(0,1fr)}
+  .lg\:grid-cols-\[1fr_300px\]{grid-template-columns:minmax(0,1fr) 300px}
+  article.rt-prose{max-width:780px}
+}
+header nav a{transition:color .15s}
+header nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.rt-card-hover{transition:transform .2s,box-shadow .2s,border-color .2s}
+.rt-card-hover:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(15,23,42,.10);border-color:#bfdbfe}
+#question-sidebar>div:last-child{overflow-y:auto}
+
+.exam-nav:disabled{opacity:.45;cursor:not-allowed}
