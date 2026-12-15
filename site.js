@@ -94,10 +94,15 @@
             <div class="mt-1 font-black text-slate-900">${cat === 'cpns' ? 'CPNS & PPPK' : 'UTBK / SNBT'} • ${escapeHtml(formatMode(mode))}</div>
             <div class="mt-1 text-xs text-slate-500">${answered}/${total} terjawab • sisa ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}</div></div>
           </div>
-          <a href="exam.html?cat=${encodeURIComponent(cat)}&mode=${encodeURIComponent(mode)}" class="inline-flex justify-center items-center rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black px-4 py-3 transition">Lanjutkan Ujian →</a>
+          <div class="flex gap-2 shrink-0"><button type="button" data-discard-exam class="inline-flex justify-center items-center rounded-xl bg-white border border-amber-200 hover:bg-amber-100 text-amber-800 text-xs font-black px-4 py-3 transition">Buang</button><a href="exam.html?cat=${encodeURIComponent(cat)}&mode=${encodeURIComponent(mode)}" class="inline-flex justify-center items-center rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black px-4 py-3 transition">Lanjutkan Ujian →</a></div>
         </div>
       </div>`;
     wrap.classList.remove('hidden');
+    wrap.querySelector('[data-discard-exam]')?.addEventListener('click', () => {
+      if (!confirm('Buang ujian yang belum selesai ini? Progresnya tidak bisa dikembalikan.')) return;
+      try { localStorage.removeItem(saved.storageKey); } catch { /* abaikan */ }
+      wrap.classList.add('hidden');
+    });
   }
 
   function renderLocalProgress() {
@@ -112,6 +117,12 @@
   const STATS_CACHE_KEY = 'ruangtryout_stats_cache_v1';
 
   function applyStats(data) {
+    // Bukti sosial yang masih kecil justru melemahkan kepercayaan:
+    // sembunyikan statistik peserta sampai jumlahnya layak ditampilkan.
+    const showSocial = Number(data.participants || 0) >= 20;
+    ['wrap-stat-attempts','wrap-stat-participants','wrap-stat-best'].forEach(id => {
+      const el = qs(id); if (el) el.classList.toggle('hidden', !showSocial);
+    });
     if (qs('stat-attempts')) qs('stat-attempts').textContent = Number(data.attempts||0).toLocaleString('id-ID');
     if (qs('stat-participants')) qs('stat-participants').textContent = Number(data.participants||0).toLocaleString('id-ID');
     if (qs('stat-best')) qs('stat-best').textContent = Number(data.best||0);
@@ -196,6 +207,8 @@
 
     const link = document.createElement('a');
     link.href = 'pesanan.html';
+    // Pengunjung anonim belum punya pesanan: jangan tampilkan dulu.
+    if (!readPlusCache()) link.style.display = 'none';
     link.setAttribute('data-rt-account', '');
     link.className = 'rt-account-link';
     link.setAttribute('aria-label', 'Pesanan Plus dan status langganan');
@@ -213,6 +226,9 @@
     if (typeof auth === 'undefined' || !auth || typeof db === 'undefined' || !db) return;
 
     const apply = async user => {
+      document.querySelectorAll('[data-rt-account], header a[href="pesanan.html"]').forEach(el => {
+        el.style.display = user || readPlusCache() ? '' : 'none';
+      });
       if (!user) { writePlusCache(0); markPlusChip(0); return; }
       try {
         const snap = await db.collection('entitlements').doc(user.uid).get();
@@ -229,9 +245,37 @@
     else apply(auth.currentUser);
   }
 
+
+  function mountMobileNav() {
+    const header = document.querySelector('header');
+    if (!header || document.getElementById('mobile-menu-button') || header.querySelector('[data-rt-nav]')) return;
+    const bar = header.querySelector('div');
+    if (!bar) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('data-rt-nav', '');
+    btn.setAttribute('aria-label', 'Buka menu');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.className = 'rt-nav-button';
+    btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    const menu = document.createElement('nav');
+    menu.className = 'rt-nav-menu hidden';
+    menu.innerHTML = [
+      ['index.html','Beranda'],['materi.html','Materi Belajar'],['leaderboard.html','Papan Peringkat'],
+      ['progress.html','Perkembangan Saya'],['harga.html','Harga / Plus'],['about.html','Tentang Kami'],['contact.html','Kontak']
+    ].map(([href,label]) => `<a href="${href}">${label}</a>`).join('');
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    bar.appendChild(btn);
+    header.appendChild(menu);
+  }
+
   // Ujian layar penuh sengaja tidak diberi navigasi tambahan.
   if (!/\/exam\.html$/.test(location.pathname)) {
     mountAccountLink();
+    mountMobileNav();
     refreshPlusChip();
   }
 

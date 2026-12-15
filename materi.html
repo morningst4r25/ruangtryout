@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://www.ruangtryout.my.id/materi.html">
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="tailwind.css?v=5635e2b066"><link rel="stylesheet" href="style.css?v=5635e2b066">
+<link rel="stylesheet" href="tailwind.css?v=5334fd2f4f"><link rel="stylesheet" href="style.css?v=5334fd2f4f">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Pusat Materi RuangTryout", "url": "https://www.ruangtryout.my.id/materi.html", "description": "Kumpulan materi CPNS dan UTBK 2026.", "inLanguage": "id-ID"}</script>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
@@ -22,33 +22,35 @@
 <nav class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-500">
 <a href="index.html#program" class="hover:text-blue-600">Program</a><a href="materi.html" class="text-blue-600">Materi</a><a href="progress.html" class="hover:text-blue-600">Perkembangan</a><a href="leaderboard.html" class="hover:text-blue-600">Peringkat</a><a href="editorial.html" class="hover:text-blue-600">Editorial</a>
 </nav>
-<a href="index.html#program" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-black px-4 py-2.5 rounded-xl">Mulai Tryout</a>
+<a href="index.html#program" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-black px-4 py-2.5 rounded-xl whitespace-nowrap">Mulai Tryout</a>
 </div></header>
 <main>
 <section class="bg-gradient-to-b from-blue-50 via-white to-slate-50 border-b border-slate-200">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
 <span class="inline-flex bg-blue-50 border border-blue-200 text-blue-700 text-[10px] font-black uppercase tracking-[.14em] px-3 py-1.5 rounded-full">Pusat Belajar RuangTryout</span>
-<h1 class="mt-5 text-4xl sm:text-5xl font-black tracking-tight text-slate-950">Belajar konsep. Uji dengan simulasi. Review berdasarkan data.</h1>
+<h1 class="mt-4 text-3xl sm:text-5xl font-black tracking-tight text-slate-950">Belajar konsep. Uji dengan simulasi. Review berdasarkan data.</h1>
 <p class="mt-4 max-w-3xl text-sm sm:text-base leading-7 text-slate-500">Kumpulan materi yang membahas konsep, strategi, contoh, kesalahan umum, dan latihan mini untuk CPNS/PPPK serta UTBK-SNBT. Halaman informasi resmi tetap menjadi rujukan utama untuk ketentuan seleksi yang dapat berubah.</p>
-<div class="mt-6 grid sm:grid-cols-3 gap-3 max-w-3xl">
+<div class="mt-5 hidden sm:grid sm:grid-cols-3 gap-3 max-w-3xl">
 <div class="bg-white border border-slate-200 rounded-2xl p-4"><strong class="text-2xl text-slate-950">22</strong><div class="mt-1 text-[10px] uppercase tracking-[.1em] font-black text-slate-400">Panduan tersedia</div></div>
 <div class="bg-white border border-slate-200 rounded-2xl p-4"><strong class="text-2xl text-slate-950">7</strong><div class="mt-1 text-[10px] uppercase tracking-[.1em] font-black text-slate-400">Kelompok belajar</div></div>
 <div class="bg-white border border-slate-200 rounded-2xl p-4"><strong class="text-2xl text-slate-950">2026</strong><div class="mt-1 text-[10px] uppercase tracking-[.1em] font-black text-slate-400">Update referensi UTBK</div></div>
 </div>
 <div class="mt-7 flex flex-col lg:flex-row gap-3">
-<input id="material-search" type="search" placeholder="Cari materi, misalnya: silogisme, Pancasila, literasi..." class="w-full lg:max-w-md bg-white border border-slate-200 focus:border-blue-400 outline-none rounded-xl px-4 py-3 text-sm">
+<input id="material-search" type="search" placeholder="Cari materi…" class="w-full lg:max-w-md bg-white border border-slate-200 focus:border-blue-400 outline-none rounded-xl px-4 py-3 text-sm">
 <div class="flex gap-2 flex-wrap">
-<button data-filter="ALL" class="filter-btn bg-slate-950 text-white px-4 py-2.5 rounded-xl text-xs font-black">Semua</button>
+<button data-filter="ALL" class="filter-btn bg-blue-600 text-white px-4 py-2.5 rounded-xl text-xs font-black">Semua</button>
 <button data-filter="TWK" class="filter-btn bg-white border border-slate-200 px-4 py-2.5 rounded-xl text-xs font-black">TWK</button>
 <button data-filter="TIU" class="filter-btn bg-white border border-slate-200 px-4 py-2.5 rounded-xl text-xs font-black">TIU</button>
 <button data-filter="TKP" class="filter-btn bg-white border border-slate-200 px-4 py-2.5 rounded-xl text-xs font-black">TKP</button>
 <button data-filter="UTBK" class="filter-btn bg-white border border-slate-200 px-4 py-2.5 rounded-xl text-xs font-black">UTBK</button>
+<button data-filter="PANDUAN" class="filter-btn bg-white border border-slate-200 px-4 py-2.5 rounded-xl text-xs font-black">Panduan &amp; Strategi</button>
 </div></div>
 </div></section>
 
 <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 <div class="grid lg:grid-cols-[1fr_300px] gap-8 items-start">
 <div>
+<p id="result-count" class="mb-3 text-xs font-bold text-slate-400" aria-live="polite"></p>
 <div id="material-grid" class="grid sm:grid-cols-2 gap-4"><a data-material-card data-category="TWK" href="materi-twk-pancasila.html" class="rt-card-hover bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
 <div class="text-[9px] uppercase tracking-[.14em] font-black text-blue-600">TWK</div>
 <h2 class="mt-2 text-lg font-black text-slate-950">Pancasila untuk TWK: Memahami Nilai, Kasus, dan Strategi Menjawab</h2>
@@ -187,7 +189,7 @@
 <p class="mt-2 text-xs leading-6 text-slate-500">Panduan mengubah hasil tryout menjadi rencana belajar: akurasi, waktu, jenis kesalahan, error log, pengulangan soal, dan evaluasi tren.</p>
 <div class="mt-4 flex items-center justify-between gap-3"><span class="text-[10px] font-bold text-slate-400">± 9–13 menit</span><span class="text-xs font-black text-blue-600">Baca →</span></div>
 </a></div>
-<div id="no-results" class="hidden mt-6 bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">Materi tidak ditemukan. Coba kata kunci lain.</div>
+<div id="no-results" class="hidden mt-6 bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">Materi tidak ditemukan. Coba kata kunci lain.<div class="mt-4"><button id="reset-search" type="button" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-black px-4 py-2.5 rounded-xl">Reset pencarian &amp; filter</button></div></div>
 </div>
 <aside class="lg:sticky lg:top-24 space-y-4">
 <div class="bg-slate-950 text-white rounded-3xl p-6 shadow-xl">
@@ -213,11 +215,12 @@
 </section>
 </main>
 <footer class="bg-slate-950 text-slate-400 border-t border-white/10"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between gap-4 text-[10px] sm:text-xs"><p>&copy; 2026 RuangTryout. Materi belajar independen.</p><div class="flex flex-wrap gap-4"><a href="about.html" class="hover:text-white">Tentang</a><a href="editorial.html" class="hover:text-white">Editorial</a><a href="referensi.html" class="hover:text-white">Referensi</a><a href="privacy.html" class="hover:text-white">Privasi</a><a href="terms.html" class="hover:text-white">Ketentuan</a><a href="contact.html" class="hover:text-white">Kontak</a></div></div></footer>
-<script src="site.js?v=5635e2b066"></script>
+<script src="site.js?v=5334fd2f4f"></script>
 <script>
 const cards=[...document.querySelectorAll('[data-material-card]')],search=document.getElementById('material-search'),buttons=[...document.querySelectorAll('.filter-btn')];let filter='ALL';
-function apply(){const q=search.value.toLowerCase().trim();let visible=0;cards.forEach(c=>{const ok=(filter==='ALL'||c.dataset.category===filter||(filter==='UTBK'&&c.dataset.category.includes('UTBK')))&&c.textContent.toLowerCase().includes(q);c.classList.toggle('hidden',!ok);if(ok)visible++;});document.getElementById('no-results').classList.toggle('hidden',visible!==0);}
-buttons.forEach(b=>b.onclick=()=>{filter=b.dataset.filter;buttons.forEach(x=>x.className='filter-btn bg-white border border-slate-200 px-4 py-2.5 rounded-xl text-xs font-black');b.className='filter-btn bg-slate-950 text-white px-4 py-2.5 rounded-xl text-xs font-black';apply();});
-search.oninput=apply;
+function apply(){const q=search.value.toLowerCase().trim();let visible=0;cards.forEach(c=>{const cat=c.dataset.category;const ok=(filter==='ALL'||cat===filter||(filter==='UTBK'&&cat.includes('UTBK'))||(filter==='PANDUAN'&&(cat.includes('Panduan')||cat.includes('Strategi'))))&&c.textContent.toLowerCase().includes(q);c.classList.toggle('hidden',!ok);if(ok)visible++;});document.getElementById('no-results').classList.toggle('hidden',visible!==0);const rc=document.getElementById('result-count');if(rc)rc.textContent=visible+' materi ditampilkan';}
+buttons.forEach(b=>b.onclick=()=>{filter=b.dataset.filter;buttons.forEach(x=>x.className='filter-btn bg-white border border-slate-200 px-4 py-2.5 rounded-xl text-xs font-black');b.className='filter-btn bg-blue-600 text-white px-4 py-2.5 rounded-xl text-xs font-black';apply();});
+search.oninput=apply;apply();
+document.getElementById('reset-search')?.addEventListener('click',()=>{search.value='';filter='ALL';buttons.forEach(x=>x.className='filter-btn bg-white border border-slate-200 px-4 py-2.5 rounded-xl text-xs font-black');buttons[0].className='filter-btn bg-blue-600 text-white px-4 py-2.5 rounded-xl text-xs font-black';apply();});
 </script>
 </body></html>

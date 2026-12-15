@@ -33,8 +33,8 @@
     
     
 
-    <link rel="stylesheet" href="tailwind.css?v=5635e2b066">
-    <link rel="stylesheet" href="style.css?v=5635e2b066">
+    <link rel="stylesheet" href="tailwind.css?v=5334fd2f4f">
+    <link rel="stylesheet" href="style.css?v=5334fd2f4f">
 <style>.quick-pill{display:inline-flex;align-items:center;background:#fff;border:1px solid #dbeafe;color:#1d4ed8;padding:.5rem .7rem;border-radius:.7rem;font-size:.65rem;font-weight:900;transition:.2s}.quick-pill:hover{background:#2563eb;color:#fff;border-color:#2563eb}.learning-card{background:#fff;border:1px solid #e2e8f0;border-radius:1rem;padding:1.25rem;box-shadow:0 8px 25px rgba(15,23,42,.04);transition:.25s}.learning-card:hover{transform:translateY(-3px);border-color:#bfdbfe}.learning-card span{font-size:.58rem;letter-spacing:.12em;font-weight:900;color:#2563eb}.learning-card h3{margin-top:.5rem;font-weight:900;color:#0f172a}.learning-card p{margin-top:.45rem;font-size:.72rem;line-height:1.5rem;color:#64748b}.local-stat{border:1px solid #1e293b;background:#111827;border-radius:1rem;padding:1rem;text-align:center}.local-stat strong{display:block;font-size:1.5rem}.local-stat span{display:block;margin-top:.25rem;font-size:.55rem;text-transform:uppercase;letter-spacing:.08em;color:#64748b;font-weight:800}</style>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
@@ -102,7 +102,8 @@
             <a href="#keunggulan" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-slate-50 hover:text-blue-600">Keunggulan</a>
             <a href="materi.html" class="px-3 py-3 rounded-xl hover:bg-slate-50 hover:text-blue-600">Materi Belajar</a>
             <a href="progress.html" class="px-3 py-3 rounded-xl hover:bg-slate-50 hover:text-blue-600">Perkembangan Saya</a>
-            <a href="leaderboard.html" class="px-3 py-3 rounded-xl hover:bg-blue-50 text-blue-600">Papan Peringkat</a>
+            <a href="leaderboard.html" class="px-3 py-3 rounded-xl hover:bg-slate-50 hover:text-blue-600">Papan Peringkat</a>
+            <a href="harga.html" class="px-3 py-3 rounded-xl hover:bg-slate-50 hover:text-blue-600">Harga / Plus</a>
             <a href="about.html" class="px-3 py-3 rounded-xl hover:bg-slate-50 hover:text-blue-600">Tentang Kami</a>
             <a href="contact.html" class="px-3 py-3 rounded-xl hover:bg-slate-50 hover:text-blue-600">Kontak</a>
             <a href="#program" class="mobile-nav-link mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 text-white px-4 py-3 font-bold">
@@ -243,24 +244,24 @@
                 <div class="text-[10px] sm:text-xs text-slate-400 mt-1">Pengunjung Hari Ini</div>
             </div>
 
-            <div class="text-center md:border-r md:border-white/10 px-4">
+            <div id="wrap-stat-attempts" class="text-center md:border-r md:border-white/10 px-4">
                 <div id="stat-attempts" class="text-2xl sm:text-3xl font-black tracking-tight">—</div>
                 <div class="text-[10px] sm:text-xs text-slate-400 mt-1">Hasil Tryout Tercatat</div>
             </div>
 
-            <div class="text-center xl:border-r xl:border-white/10 px-4">
+            <div id="wrap-stat-participants" class="text-center xl:border-r xl:border-white/10 px-4">
                 <div id="stat-participants" class="text-2xl sm:text-3xl font-black tracking-tight">—</div>
                 <div class="text-[10px] sm:text-xs text-slate-400 mt-1">Nama Peserta</div>
             </div>
 
-            <div class="text-center md:border-r md:border-white/10 px-4">
+            <div id="wrap-stat-best" class="text-center md:border-r md:border-white/10 px-4">
                 <div id="stat-best" class="text-2xl sm:text-3xl font-black tracking-tight">—</div>
-                <div class="text-[10px] sm:text-xs text-slate-400 mt-1">Skor Tertinggi</div>
+                <div class="text-[10px] sm:text-xs text-slate-400 mt-1">Skor Tertinggi (semua kategori, skala 100)</div>
             </div>
 
             <div class="text-center px-4">
-                <div class="text-2xl sm:text-3xl font-black tracking-tight">190</div>
-                <div class="text-[10px] sm:text-xs text-slate-400 mt-1">Soal + Pembahasan</div>
+                <div class="text-2xl sm:text-3xl font-black tracking-tight">505</div>
+                <div class="text-[10px] sm:text-xs text-slate-400 mt-1">Soal + Pembahasan (CPNS + UTBK)</div>
             </div>
         </div>
 
@@ -307,7 +308,7 @@
                 <div class="relative mt-7">
                     <h3 class="text-2xl font-black tracking-tight text-slate-950 group-hover:text-blue-600 transition-colors">CPNS & PPPK</h3>
                     <p class="text-sm leading-6 text-slate-500 mt-2 max-w-md">
-                        Simulasi SKD 135 soal diundi dari bank 405 soal TWK, TIU, dan TKP untuk membantu mengasah kecepatan serta ketelitian.
+                        Simulasi SKD versi diperpanjang: 135 soal/120 menit diundi dari bank 405 soal TWK, TIU, dan TKP (SKD resmi 110 soal/100 menit) untuk mengasah kecepatan serta ketelitian.
                     </p>
 
                     <div class="flex flex-wrap gap-2 mt-4">
@@ -454,7 +455,7 @@
                     <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-slate-100">
                         <div>
                             <div class="text-[10px] font-black uppercase tracking-[0.16em] text-blue-600">Simulasi CPNS</div>
-                            <div class="text-sm font-black text-slate-900 mt-1">Soal 24 dari 100</div>
+                            <div class="text-sm font-black text-slate-900 mt-1">Soal 24 dari 135</div>
                         </div>
                         <div class="bg-slate-950 text-white rounded-xl px-3.5 py-2 text-xs font-black tracking-wider">01:12:31</div>
                     </div>
@@ -697,9 +698,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=5635e2b066"></script>
-<script src="visitor-tracker.js?v=5635e2b066"></script>
-<script src="site.js?v=5635e2b066"></script>
+<script src="firebase-config.js?v=5334fd2f4f"></script>
+<script src="visitor-tracker.js?v=5334fd2f4f"></script>
+<script src="site.js?v=5334fd2f4f"></script>
 
 </body>
 </html>
