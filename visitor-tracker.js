@@ -20,6 +20,7 @@
 
   const VISITOR_ID_KEY = 'ruangtryout_visitor_id_v1';
   const GLOBAL_STATS_PATH = ['siteStats', 'global'];
+  const COUNTER_CACHE_KEY = 'ruangtryout_visitor_counter_cache_v1';
 
   const totalElement = document.getElementById('stat-total-visitors');
   const todayElement = document.getElementById('stat-today-visitors');
@@ -97,10 +98,37 @@
     const day = getJakartaDay();
     const dayVisitId = `${day}_${visitorId}`;
 
+    // Tampilkan counter terakhir dari cache agar tidak menunggu Firestore.
+    let counterCache = {};
+    try { counterCache = JSON.parse(localStorage.getItem(COUNTER_CACHE_KEY) || '{}') || {}; } catch (_) { counterCache = {}; }
+    if (totalElement && Number.isFinite(Number(counterCache.total))) {
+      totalElement.textContent = formatNumber(counterCache.total);
+    }
+    if (todayElement && counterCache.day === day && Number.isFinite(Number(counterCache.today))) {
+      todayElement.textContent = formatNumber(counterCache.today);
+    }
+    const saveCounterCache = patch => {
+      counterCache = { ...counterCache, ...patch, day };
+      try { localStorage.setItem(COUNTER_CACHE_KEY, JSON.stringify(counterCache)); } catch (_) { /* penuh */ }
+    };
+
     const visitorRef = db.collection('siteVisitors').doc(visitorId);
     const dayVisitRef = db.collection('siteVisitorDays').doc(dayVisitId);
     const globalRef = db.collection(GLOBAL_STATS_PATH[0]).doc(GLOBAL_STATS_PATH[1]);
     const dailyRef = db.collection('siteStats').doc(`daily_${day}`);
+
+    // Listener counter dipasang paralel, tidak menunggu transaksi selesai.
+    globalRef.onSnapshot(snapshot => {
+      const data = snapshot.exists ? snapshot.data() : {};
+      if (totalElement) totalElement.textContent = formatNumber(data.totalVisitors || 0);
+      saveCounterCache({ total: Number(data.totalVisitors) || 0 });
+    }, error => console.warn('Visitor global counter:', error));
+
+    dailyRef.onSnapshot(snapshot => {
+      const data = snapshot.exists ? snapshot.data() : {};
+      if (todayElement) todayElement.textContent = formatNumber(data.visitors || 0);
+      saveCounterCache({ today: Number(data.visitors) || 0 });
+    }, error => console.warn('Visitor daily counter:', error));
 
     try {
       await db.runTransaction(async transaction => {
@@ -160,16 +188,6 @@
         }
       });
 
-      // Public counters stay live while the page is open.
-      globalRef.onSnapshot(snapshot => {
-        const data = snapshot.exists ? snapshot.data() : {};
-        if (totalElement) totalElement.textContent = formatNumber(data.totalVisitors || 0);
-      }, error => console.warn('Visitor global counter:', error));
-
-      dailyRef.onSnapshot(snapshot => {
-        const data = snapshot.exists ? snapshot.data() : {};
-        if (todayElement) todayElement.textContent = formatNumber(data.visitors || 0);
-      }, error => console.warn('Visitor daily counter:', error));
 
       if (noteElement) {
         noteElement.textContent = 'Statistik pengunjung unik • diperbarui otomatis • waktu Indonesia Barat (WIB).';

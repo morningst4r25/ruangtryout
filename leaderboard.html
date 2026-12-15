@@ -22,7 +22,7 @@
     >
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="favicon.png">
-    <link rel="stylesheet" href="tailwind.css?v=2a0a56940f">
+    <link rel="stylesheet" href="tailwind.css?v=cffefdc2c6">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
     <!-- Tailwind CSS -->
@@ -31,7 +31,7 @@
     <!-- Global stylesheet -->
     <link
         rel="stylesheet"
-        href="style.css?v=2a0a56940f"
+        href="style.css?v=cffefdc2c6"
     >
 
     <style>
@@ -91,6 +91,8 @@
         }
 
     </style>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 </head>
 
 
@@ -2200,7 +2202,7 @@
         src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"
     ></script>
 
-    <script src="firebase-config.js?v=2a0a56940f"></script>
+    <script src="firebase-config.js?v=cffefdc2c6"></script>
 
 
 
@@ -2616,7 +2618,24 @@
             hideError();
 
 
-            setLoadingState();
+            // Render peringkat terakhir dari cache agar tampil instan;
+            // snapshot Firestore menyusul dan memperbaruinya.
+            let renderedFromCache = false;
+            try {
+                const cached = JSON.parse(
+                    localStorage.getItem(
+                        "ruangtryout_leaderboard_cache_v1_" + currentCategory
+                    ) || "null"
+                );
+                if (Array.isArray(cached) && cached.length) {
+                    currentRecords = cached;
+                    renderDashboard();
+                    renderedFromCache = true;
+                }
+            } catch (_) { /* cache rusak: abaikan */ }
+            if (!renderedFromCache) {
+                setLoadingState();
+            }
 
 
 
@@ -2685,6 +2704,14 @@
 
                                         }
                                     );
+
+
+                                try {
+                                    localStorage.setItem(
+                                        "ruangtryout_leaderboard_cache_v1_" + currentCategory,
+                                        JSON.stringify(currentRecords)
+                                    );
+                                } catch (_) { /* penuh */ }
 
 
                                 setConnectionStatus(
@@ -5537,6 +5564,6 @@
 
     </script>
 
-<script src="site.js?v=2a0a56940f"></script>
+<script src="site.js?v=cffefdc2c6"></script>
 </body>
 </html>

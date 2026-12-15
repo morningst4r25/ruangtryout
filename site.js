@@ -109,29 +109,48 @@
     Object.entries(map).forEach(([id,val]) => { if (qs(id)) qs(id).textContent = val; });
   }
 
+  const STATS_CACHE_KEY = 'ruangtryout_stats_cache_v1';
+
+  function applyStats(data) {
+    if (qs('stat-attempts')) qs('stat-attempts').textContent = Number(data.attempts||0).toLocaleString('id-ID');
+    if (qs('stat-participants')) qs('stat-participants').textContent = Number(data.participants||0).toLocaleString('id-ID');
+    if (qs('stat-best')) qs('stat-best').textContent = Number(data.best||0);
+    const preview = qs('leaderboard-preview');
+    if (preview) {
+      const top = Array.isArray(data.top) ? data.top : [];
+      preview.innerHTML = top.length ? top.map((r,i)=>`<div class="flex items-center justify-between gap-3 py-3 ${i<top.length-1?'border-b border-slate-100':''}"><div class="flex items-center gap-3 min-w-0"><span class="w-8 h-8 rounded-xl ${i===0?'bg-amber-100 text-amber-700':i===1?'bg-slate-100 text-slate-600':'bg-orange-50 text-orange-700'} flex items-center justify-center text-xs font-black">${i+1}</span><span class="text-xs sm:text-sm font-bold text-slate-700 truncate">${escapeHtml(r.name||'Peserta')}</span></div><strong class="text-blue-600">${Math.round(Number(r.score)||0)}</strong></div>`).join('') : '<p class="text-xs text-slate-400 py-4">Belum ada peserta CPNS di leaderboard.</p>';
+    }
+  }
+
   async function renderRemoteStats() {
     if (!qs('stat-attempts') && !qs('leaderboard-preview')) return;
-    if (typeof db === 'undefined' || !db) { renderLocalProgress(); return; }
+    // Render cache terakhir lebih dulu agar statistik tampil instan;
+    // data segar menyusul di latar belakang (stale-while-revalidate).
+    let hasCache = false;
+    try {
+      const cached = JSON.parse(localStorage.getItem(STATS_CACHE_KEY) || 'null');
+      if (cached && typeof cached === 'object') { applyStats(cached); hasCache = true; }
+    } catch { /* cache rusak: abaikan */ }
+    if (typeof db === 'undefined' || !db) { if (!hasCache) renderLocalProgress(); return; }
     try {
       const snap = await db.collection('leaderboard').limit(500).get();
       const rows = snap.docs.map(doc => ({id:doc.id,...doc.data()}));
       const names = new Set(rows.map(r => String(r.name||'').trim().toLocaleLowerCase('id-ID')).filter(Boolean));
-      const best = rows.reduce((m,r)=>Math.max(m,Number(r.score)||0),0);
-      if (qs('stat-attempts')) qs('stat-attempts').textContent = rows.length.toLocaleString('id-ID');
-      if (qs('stat-participants')) qs('stat-participants').textContent = names.size.toLocaleString('id-ID');
-      if (qs('stat-best')) qs('stat-best').textContent = best;
-
-      const preview = qs('leaderboard-preview');
-      if (preview) {
-        const bestMap = new Map();
-        rows.filter(r => String(r.category||'').toUpperCase()==='CPNS').forEach(r => {
-          const key=String(r.name||'Peserta').trim().toLocaleLowerCase('id-ID'); const old=bestMap.get(key);
-          if (!old || Number(r.score)>Number(old.score)) bestMap.set(key,r);
-        });
-        const top=[...bestMap.values()].sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0)).slice(0,3);
-        preview.innerHTML = top.length ? top.map((r,i)=>`<div class="flex items-center justify-between gap-3 py-3 ${i<top.length-1?'border-b border-slate-100':''}"><div class="flex items-center gap-3 min-w-0"><span class="w-8 h-8 rounded-xl ${i===0?'bg-amber-100 text-amber-700':i===1?'bg-slate-100 text-slate-600':'bg-orange-50 text-orange-700'} flex items-center justify-center text-xs font-black">${i+1}</span><span class="text-xs sm:text-sm font-bold text-slate-700 truncate">${escapeHtml(r.name||'Peserta')}</span></div><strong class="text-blue-600">${Math.round(Number(r.score)||0)}</strong></div>`).join('') : '<p class="text-xs text-slate-400 py-4">Belum ada peserta CPNS di leaderboard.</p>';
-      }
-    } catch (err) { console.warn('Stats:',err); renderLocalProgress(); }
+      const bestMap = new Map();
+      rows.filter(r => String(r.category||'').toUpperCase()==='CPNS').forEach(r => {
+        const key=String(r.name||'Peserta').trim().toLocaleLowerCase('id-ID'); const old=bestMap.get(key);
+        if (!old || Number(r.score)>Number(old.score)) bestMap.set(key,r);
+      });
+      const data = {
+        attempts: rows.length,
+        participants: names.size,
+        best: rows.reduce((m,r)=>Math.max(m,Number(r.score)||0),0),
+        top: [...bestMap.values()].sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0)).slice(0,3)
+          .map(r => ({name: r.name || 'Peserta', score: Number(r.score)||0}))
+      };
+      applyStats(data);
+      try { localStorage.setItem(STATS_CACHE_KEY, JSON.stringify(data)); } catch { /* penuh */ }
+    } catch (err) { console.warn('Stats:',err); if (!hasCache) renderLocalProgress(); }
   }
 
   function renderDaily() {
